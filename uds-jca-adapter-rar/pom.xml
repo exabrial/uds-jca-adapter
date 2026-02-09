@@ -5,12 +5,12 @@
 	<parent>
 		<groupId>com.github.exabrial</groupId>
 		<artifactId>uds-jca-adapter-parent</artifactId>
-		<version>1.0.0-SNAPSHOT</version>
+		<version>1.0.0</version>
 	</parent>
 
 	<groupId>com.github.exabrial</groupId>
 	<artifactId>uds-jca-adapter-rar</artifactId>
-	<version>1.0.0-SNAPSHOT</version>
+	<version>1.0.0</version>
 	<packaging>rar</packaging>
 	<name>${project.artifactId}</name>
 
