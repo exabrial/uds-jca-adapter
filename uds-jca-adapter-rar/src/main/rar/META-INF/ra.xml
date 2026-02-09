@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<connector
+	xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/connector_1_7.xsd"
+	version="1.7">
+	<module-name>UDSResourceAdapter</module-name>
+	<display-name>UDSResourceAdapter - Unix Domain Socket Resource Adapter</display-name>
+	<vendor-name>O'Doom Engineering</vendor-name>
+	<eis-type>UDS</eis-type>
+	<resourceadapter-version>1.0</resourceadapter-version>
+	<resourceadapter>
+		<resourceadapter-class>com.github.exabrial.jca.uds.ra.UDSResourceAdapter</resourceadapter-class>
+		<config-property>
+			<config-property-name>appendNewline</config-property-name>
+			<config-property-type>java.lang.Boolean</config-property-type>
+		</config-property>
+		<config-property>
+			<config-property-name>maxPacketSize</config-property-name>
+			<config-property-type>java.lang.Integer</config-property-type>
+			<config-property-value>32768</config-property-value>
+		</config-property>
+		<config-property>
+			<config-property-name>newlineEscapeChar</config-property-name>
+			<config-property-type>java.lang.String</config-property-type>
+			<config-property-value>\n</config-property-value>
+		</config-property>
+		<config-property>
+			<config-property-name>socketPermissions</config-property-name>
+			<config-property-type>java.lang.String</config-property-type>
+			<config-property-value>770</config-property-value>
+		</config-property>
+		<inbound-resourceadapter>
+			<messageadapter>
+				<messagelistener>
+					<messagelistener-type>com.github.exabrial.jca.uds.UDSMessageListener</messagelistener-type>
+					<activationspec>
+						<activationspec-class>com.github.exabrial.jca.uds.ra.UDSActivationSpec</activationspec-class>
+						<required-config-property>
+							<config-property-name>socketLocation</config-property-name>
+						</required-config-property>
+						<!-- required -->
+						<config-property>
+							<config-property-name>socketLocation</config-property-name>
+							<config-property-type>java.lang.String</config-property-type>
+						</config-property>
+						<!-- optional (alphabetized) -->
+						<config-property>
+							<config-property-name>appendNewline</config-property-name>
+							<config-property-type>java.lang.Boolean</config-property-type>
+						</config-property>
+						<config-property>
+							<config-property-name>maxPacketSize</config-property-name>
+							<config-property-type>java.lang.Integer</config-property-type>
+						</config-property>
+						<config-property>
+							<config-property-name>newlineEscapeChar</config-property-name>
+							<config-property-type>java.lang.String</config-property-type>
+						</config-property>
+						<config-property>
+							<config-property-name>newlineMode</config-property-name>
+							<config-property-type>java.lang.Boolean</config-property-type>
+						</config-property>
+						<config-property>
+							<config-property-name>socketPermissions</config-property-name>
+							<config-property-type>java.lang.String</config-property-type>
+						</config-property>
+					</activationspec>
+				</messagelistener>
+			</messageadapter>
+		</inbound-resourceadapter>
+	</resourceadapter>
+</connector>
